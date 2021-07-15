@@ -13,5 +13,6 @@
  **Prof:** Ing. Rene Rolando Elizalde Solano
 
  **Tema:** 
-## Consultar a nivel de conceptos y ejemplos el uso de Interfaces en Java.
-## Consultar a nivel de conceptos y ejemplos la implementación del principio de Interface segregation.
+
+## _1. Consultar a nivel de conceptos y ejemplos el uso de Interfaces en Java._
+## _1. Consultar a nivel de conceptos y ejemplos la implementación del principio de Interface segregation._
