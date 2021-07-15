@@ -23,39 +23,22 @@ Para implementar una interfaz, una clase debe proporcionar cuerpos (implementaci
 <img src="https://i1.wp.com/dcodingames.com/wp-content/uploads/2020/03/clase_interfaz.fw_.png?w=1183&ssl=1" width="900">
 
 ### * Ejemplos:
-Lo primero que vemos es la clase "IntegranteSeleccionFutbol" que es una Interface en la que tiene definido cuatro métodos (es decir una clase abstracta pura). Como se ha dicho en esta clase solo se definen los métodos pero no se implementan; así que a nivel de código la clase quedaria de la siguiente manera:
 
-public interface IntegranteSeleccionFutbol {
+<img src="http://1.bp.blogspot.com/-Wwrwmqqfn8E/UGxfK-Naf5I/AAAAAAAAAXg/Mn_WTUgmh5o/s1600/Interfaces1.jpg" width="500">
 
-	void concentrarse();
+Esta interfaz contiene:
+2 Atributos constantes NUMERO1 y NUMERO2. Observaréis que un atributo es declarado como "final" y otro no, pues bien, aunque no se lo pongamos, java nos lo incluye implícitamente, con lo cual, aunque o esté puesto, sigue siendo "final"
+4 métodos. Dijimos anteriormente que los métodos de una interfaz deben ser "public" y "abstract", yo en este ejemplo no los he puesto, ya que, como en el caso de los atributos, java nos pone los métodos "public" y "abstract" implícitamente.
 
-	void viajar();
+<img src="http://3.bp.blogspot.com/-1b1SPM9KGeA/UGxhAvDIPLI/AAAAAAAAAXo/JFo5iX9zZt4/s1600/Interfaces2.jpg" width="500">
 
-	void entrenar();
-
-	void jugarPartido();
-}
-
-Lo siguiente que vemos en el diagrama de clases es la clase "SeleccionFutbol" que es una clase abstracta que utiliza (implements) la Interface "IntegranteSeleccionFutbol"
-public abstract class SeleccionFutbol implements IntegranteSeleccionFutbol {
-
-	protected int id;
-	protected String nombre;
-	protected String apellidos;
-	protected int edad;
-
-	public SeleccionFutbol() {
-	}
-
-	public SeleccionFutbol(int id, String nombre, String apellidos, int edad) {
-		this.id = id;
-		this.nombre = nombre;
-		this.apellidos = apellidos;
-		this.edad = edad;
-	}
-        // getter y setter
-}
-
+Creamos una clase con método MAIN e implementamos la interfaz Operaciones.
+Posteriormente deberemos redefinir sus métodos. Veréis que en el tipo de retorno obtengo los atributos de la interfaz Operaciones y puesto que no podemos crear objetos de la interfaz, ya que no utiliza constructores, hacemos su llamada a los atributos como:
+Operaciones.NUMERO1
+Operaciones.NUMERO2.
+Esto es debido a que son estáticos e inmutables. Este tipo de llamada también la vimos en la clase Math
+Posteriormente en la MAIN creamos un objeto de la clase Principal y llamamos a todos sus métodos y los mostramos por pantalla.
+Una cosa que me gustaría dejar más o menos clara, y es que en la MAIN creamos un objeto de la clase Principal para llamar a sus métodos y no hacemos la llamada simplemente. Esto es debido a que la MAIN es un método estático y como tal solo puede aceptar atributos y métodos estáticos  como los métodos que redefinimos de la interfaz no pueden ser estáticos, creo un objeto de la propia clase y los voy llamando. En temas posteriores haré una entrada para explicar mejor la palabra reservada "static".
 
 ### * Conclusión
 Como hemos visto el concepto de la Interface va un paso más alla en lo referente al concepto de la clase abstracta. Es una muy buena práctica de diseño la utilización de clases Interface para definir clases que tengan una misma forma, aunque en ellas realicen comportamientos distintos.
@@ -191,5 +174,13 @@ Así, cada clase implementa las interfaces de la que realmente necesita implemen
 El principio de segregación de interfaces nos ayuda a no obligar a ninguna clase a implementar métodos que no utiliza. Esto nos evitará problemas que nos pueden llevar a errores inesperados y a dependencias no deseadas. Además nos ayuda a reutilizar código de forma más inteligente.
 
 ### Bibliografía
+
+http://picarcodigo.blogspot.com/2012/10/interfaces.html
+
+https://javadesdecero.es/intermedio/interfaces-ejemplos/
+
+https://dcodingames.com/interfaces-en-java/
+
 https://enmilocalfunciona.io/principios-solid/
+
 https://devexperto.com/principio-de-segregacion-de-interfaces/
