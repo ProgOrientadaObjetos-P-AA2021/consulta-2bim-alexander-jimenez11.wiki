@@ -6,10 +6,12 @@
 
  **Nombre:** Gilmar Alexander Jiménez Medina
 
- **Fecha:** 08/04/2021
+ **Fecha:** 14/04/2021
 
  **Aula:** “A”
 
  **Prof:** Ing. Rene Rolando Elizalde Solano
 
  **Tema:** 
+## Consultar a nivel de conceptos y ejemplos el uso de Interfaces en Java.
+## Consultar a nivel de conceptos y ejemplos la implementación del principio de Interface segregation.
