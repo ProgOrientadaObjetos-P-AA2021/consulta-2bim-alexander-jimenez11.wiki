@@ -16,9 +16,7 @@
 
 ## _1. Consultar a nivel de conceptos y ejemplos el uso de Interfaces en Java._
 ### * Qué es una interface en Java
-Una interfaz () es sintácticamente similar a una clase abstracta, en la que puede especificar uno o más métodos que no tienen cuerpo ({}). Esos métodos deben ser implementados por una clase para que se definan sus acciones.
-
-Por lo tanto, una interfaz especifica qué se debe hacer, pero no cómo hacerlo. Una vez que se define una interfaz, cualquier cantidad de clases puede implementarla. Además, una clase puede implementar cualquier cantidad de interfaces.
+Una interfaz es un conjunto de métodos abstractos y de constantes cuya funcionalidad es la de determinar el funcionamiento de una clase, es decir, funciona como un molde o como una plantilla. Al ser sus métodos abstractos estos no tiene funcionalidad alguna, sólo se definen su tipo, argumento y tipo de retorno.
 
 Para implementar una interfaz, una clase debe proporcionar cuerpos (implementaciones) para los métodos descritos por la interfaz. Cada clase es libre de determinar los detalles de su propia implementación. Dos clases pueden implementar la misma interfaz de diferentes maneras, pero cada clase aún admite el mismo conjunto de métodos. Por lo tanto, el código que tiene conocimiento de la interfaz puede usar objetos de cualquier clase, ya que la interfaz con esos objetos es la misma.
 
@@ -29,3 +27,126 @@ Para implementar una interfaz, una clase debe proporcionar cuerpos (implementaci
 <img src="https://jarroba.com/wp-content/uploads/2014/04/Polimorfismo_Interface_jarroba_4.png" width="400">
 
 ## _2. Consultar a nivel de conceptos y ejemplos la implementación del principio de Interface segregation._
+
+### * Qué es una interface en JavaPrincipio de segregación de interfaz
+Este principio establece que los clientes no deberían verse forzados a depender de interfaces que no usan.
+
+Dicho de otra manera, cuando un cliente depende de una clase que implementa una interfaz cuya funcionalidad este cliente no usa, pero que otros clientes sí usan, este cliente estará siendo afectado por los cambios que fuercen otros clientes en dicha interfaz.
+
+### * Ejemplos:
+Por ejemplo, tendríamos loros, tucanes y halcones:
+
+interface IAve {  
+    void volar();
+    void comer();
+}
+
+class Loro implements IAve{
+
+    @Override
+    public void volar() {
+        //...
+    }
+
+    @Override
+    public void comer() {
+        //..
+    }
+}
+
+class Tucan implements IAve{  
+    @Override
+    public void volar() {
+        //...
+    }
+
+    @Override
+    public void comer() {
+        //..
+    }
+}
+
+Hasta aquí todo bien. Pero ahora imaginemos que queremos añadir a los pingüinos. Estos son aves, pero además tienen la habilidad de nadar. Podríamos hacer esto:
+
+interface IAve {  
+    void volar();
+    void comer();
+    void nadar();
+}
+
+class Loro implements IAve{
+
+    @Override
+    public void volar() {
+        //...
+    }
+
+    @Override
+    public void comer() {
+        //...
+    }
+
+    @Override
+    public void nadar() {
+        //...
+    }
+}
+
+class Pinguino implements IAve{
+
+    @Override
+    public void volar() {
+        //...
+    }
+
+    @Override
+    public void comer() {
+        //...
+    }
+
+    @Override
+    public void nadar() {
+        //...
+    }
+}
+El problema es que el loro no nada, y el pingüino no vuela, por lo que tendríamos que añadir una excepción o aviso si se intenta llamar a estos métodos. Además, si quisiéramos añadir otro método a la interfaz IAve, tendríamos que recorrer cada una de las clases que la implementa e ir añadiendo la implementación de dicho método en todas ellas. Esto viola el principio de segregación de interfaz, ya que estas clases (los clientes) no tienen por qué depender de métodos que no usan.
+
+Lo más correcto sería segregar más las interfaces, tanto como sea necesario. En este caso podríamos hacer lo siguiente:
+
+interface IAve {  
+    void comer();
+}
+interface IAveVoladora {  
+    void volar();
+}
+
+interface IAveNadadora {  
+    void nadar();
+}
+
+class Loro implements IAve, IAveVoladora{
+
+    @Override
+    public void volar() {
+        //...
+    }
+
+    @Override
+    public void comer() {
+        //...
+    }
+}
+
+class Pinguino implements IAve, IAveNadadora{
+
+    @Override
+    public void nadar() {
+        //...
+    }
+
+    @Override
+    public void comer() {
+        //...
+    }
+}
+Así, cada clase implementa las interfaces de la que realmente necesita implementar sus métodos. A la hora de añadir nuevas funcionalidades, esto nos ahorrará bastante tiempo, y además, cumplimos con el primer principio (Responsabilidad Única).
