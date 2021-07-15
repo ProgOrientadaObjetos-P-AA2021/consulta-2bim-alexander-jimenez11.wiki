@@ -26,4 +26,6 @@ Para implementar una interfaz, una clase debe proporcionar cuerpos (implementaci
 
 ### * Ejemplos:
 
+<img src="https://jarroba.com/wp-content/uploads/2014/04/Polimorfismo_Interface_jarroba_4.png" width="900">
+
 ## _2. Consultar a nivel de conceptos y ejemplos la implementación del principio de Interface segregation._
