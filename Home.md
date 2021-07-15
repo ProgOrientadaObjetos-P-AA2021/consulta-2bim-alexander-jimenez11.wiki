@@ -155,3 +155,6 @@ Así, cada clase implementa las interfaces de la que realmente necesita implemen
 
 ### * Conclusión
 El principio de segregación de interfaces nos ayuda a no obligar a ninguna clase a implementar métodos que no utiliza. Esto nos evitará problemas que nos pueden llevar a errores inesperados y a dependencias no deseadas. Además nos ayuda a reutilizar código de forma más inteligente.
+
+### Bibliografía
+https://enmilocalfunciona.io/principios-solid/
