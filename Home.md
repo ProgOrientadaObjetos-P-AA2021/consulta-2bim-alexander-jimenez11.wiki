@@ -23,8 +23,42 @@ Para implementar una interfaz, una clase debe proporcionar cuerpos (implementaci
 <img src="https://i1.wp.com/dcodingames.com/wp-content/uploads/2020/03/clase_interfaz.fw_.png?w=1183&ssl=1" width="900">
 
 ### * Ejemplos:
+Lo primero que vemos es la clase "IntegranteSeleccionFutbol" que es una Interface en la que tiene definido cuatro métodos (es decir una clase abstracta pura). Como se ha dicho en esta clase solo se definen los métodos pero no se implementan; así que a nivel de código la clase quedaria de la siguiente manera:
 
-<img src="https://jarroba.com/wp-content/uploads/2014/04/Polimorfismo_Interface_jarroba_4.png" width="400">
+public interface IntegranteSeleccionFutbol {
+
+	void concentrarse();
+
+	void viajar();
+
+	void entrenar();
+
+	void jugarPartido();
+}
+
+Lo siguiente que vemos en el diagrama de clases es la clase "SeleccionFutbol" que es una clase abstracta que utiliza (implements) la Interface "IntegranteSeleccionFutbol"
+public abstract class SeleccionFutbol implements IntegranteSeleccionFutbol {
+
+	protected int id;
+	protected String nombre;
+	protected String apellidos;
+	protected int edad;
+
+	public SeleccionFutbol() {
+	}
+
+	public SeleccionFutbol(int id, String nombre, String apellidos, int edad) {
+		this.id = id;
+		this.nombre = nombre;
+		this.apellidos = apellidos;
+		this.edad = edad;
+	}
+        // getter y setter
+}
+
+
+### * Conclusión
+Como hemos visto el concepto de la Interface va un paso más alla en lo referente al concepto de la clase abstracta. Es una muy buena práctica de diseño la utilización de clases Interface para definir clases que tengan una misma forma, aunque en ellas realicen comportamientos distintos.
 
 ## _2. Consultar a nivel de conceptos y ejemplos la implementación del principio de Interface segregation._
 
@@ -158,3 +192,4 @@ El principio de segregación de interfaces nos ayuda a no obligar a ninguna clas
 
 ### Bibliografía
 https://enmilocalfunciona.io/principios-solid/
+https://devexperto.com/principio-de-segregacion-de-interfaces/
