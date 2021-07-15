@@ -20,17 +20,17 @@ Una interfaz es un conjunto de métodos abstractos y de constantes cuya funciona
 
 Para implementar una interfaz, una clase debe proporcionar cuerpos (implementaciones) para los métodos descritos por la interfaz. Cada clase es libre de determinar los detalles de su propia implementación. Dos clases pueden implementar la misma interfaz de diferentes maneras, pero cada clase aún admite el mismo conjunto de métodos. Por lo tanto, el código que tiene conocimiento de la interfaz puede usar objetos de cualquier clase, ya que la interfaz con esos objetos es la misma.
 
-<img src="https://i1.wp.com/dcodingames.com/wp-content/uploads/2020/03/clase_interfaz.fw_.png?w=1183&ssl=1" width="700">
+<img src="https://i1.wp.com/dcodingames.com/wp-content/uploads/2020/03/clase_interfaz.fw_.png?w=1183&ssl=1" width="900">
 
 ### * Ejemplos:
 
-<img src="http://1.bp.blogspot.com/-Wwrwmqqfn8E/UGxfK-Naf5I/AAAAAAAAAXg/Mn_WTUgmh5o/s1600/Interfaces1.jpg" width="600">
+<img src="http://1.bp.blogspot.com/-Wwrwmqqfn8E/UGxfK-Naf5I/AAAAAAAAAXg/Mn_WTUgmh5o/s1600/Interfaces1.jpg" width="300">
 
 Esta interfaz contiene:
 2 Atributos constantes NUMERO1 y NUMERO2. Observaréis que un atributo es declarado como "final" y otro no, pues bien, aunque no se lo pongamos, java nos lo incluye implícitamente, con lo cual, aunque o esté puesto, sigue siendo "final"
 4 métodos. Dijimos anteriormente que los métodos de una interfaz deben ser "public" y "abstract", yo en este ejemplo no los he puesto, ya que, como en el caso de los atributos, java nos pone los métodos "public" y "abstract" implícitamente.
 
-<img src="http://3.bp.blogspot.com/-1b1SPM9KGeA/UGxhAvDIPLI/AAAAAAAAAXo/JFo5iX9zZt4/s1600/Interfaces2.jpg" width="500">
+<img src="http://3.bp.blogspot.com/-1b1SPM9KGeA/UGxhAvDIPLI/AAAAAAAAAXo/JFo5iX9zZt4/s1600/Interfaces2.jpg" width="700">
 
 Creamos una clase con método MAIN e implementamos la interfaz Operaciones.
 Posteriormente deberemos redefinir sus métodos. Veréis que en el tipo de retorno obtengo los atributos de la interfaz Operaciones y puesto que no podemos crear objetos de la interfaz, ya que no utiliza constructores, hacemos su llamada a los atributos como:
